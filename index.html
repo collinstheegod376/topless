@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=896px, initial-scale=1.0">
+<title>Top Bar</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: white;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+
+  }
+
+  /* Top rounded rectangle */
+  .top-bar {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 20, 0.95);
+    border-radius: 20px;
+    padding: 14px 28px;
+    display: flex;
+    gap: 28px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    z-index: 999;
+  }
+
+  /* Text buttons */
+  .top-item {
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+  }
+
+  .top-item:hover {
+    color: #ff3c3c;
+    text-shadow: 0 0 10px rgba(255,60,60,0.9);
+  }
+
+  /* Layout */
+.hero {
+  width: min(1100px, 92%);
+  margin: 130px auto 40px; /* leaves room for your top bar */
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Fancy image box (no outlines) */
+.img-card {
+  border-radius: 22px;
+  padding: 16px;
+  background: radial-gradient(circle at top left, rgba(255, 60, 60, 0.18), rgba(0, 255, 170, 0.08), rgba(255,255,255,0.03));
+  box-shadow: 0 18px 60px rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+}
+
+.img-card img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+/* Right panel */
+.buy-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Flashy button */
+.buy-now {
+  padding: 16px 18px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #07110d;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+
+  background: linear-gradient(90deg, #00ffb3, #3cff6b, #00ffb3);
+  box-shadow: 0 0 18px rgba(0, 255, 179, 0.35), 0 14px 40px rgba(0,0,0,0.55);
+  transform: translateY(0);
+  transition: transform 0.15s ease;
+  
+  animation: pulseGlow 1.2s infinite ease-in-out;
+}
+
+.buy-now:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.buy-now:active {
+  transform: translateY(2px) scale(0.99);
+}
+
+/* Glow + flash animation */
+@keyframes pulseGlow {
+  0% { filter: brightness(1); box-shadow: 0 0 18px rgba(0,255,179,0.30), 0 14px 40px rgba(0,0,0,0.55); }
+  50% { filter: brightness(1.25); box-shadow: 0 0 28px rgba(0,255,179,0.55), 0 18px 55px rgba(0,0,0,0.65); }
+  100% { filter: brightness(1); box-shadow: 0 0 18px rgba(0,255,179,0.30), 0 14px 40px rgba(0,0,0,0.55); }
+}
+
+/* CA rounded box (complements black page) */
+.ca-box {
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ca-label {
+  color: rgba(255,255,255,0.8);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.ca-text {
+  color: #00ffb3;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  word-break: break-all;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span class="top-item" onclick="location.href='https://x.com/i/communities/2018431291172007983'">
+    X COMMUNITY
+  </span>
+
+  <span class="top-item" onclick="location.href='https://example.com/buy'">
+    BUY $TOPLESS
+  </span>
+
+  <span class="top-item" onclick="alert('Developer info coming soon')">
+    DEV
+  </span>
+</div>
+<!-- MAIN SECTION -->
+<section class="hero">
+  <!-- Left: Image in fancy box -->
+  <div class="img-card">
+    <img src="IMG_8553.jpeg" alt="Preview image">
+  </div>
+
+  <!-- Right: Buy area -->
+  <div class="buy-panel">
+    <button class="buy-now" onclick="window.open('https://example.com', '_blank')">
+      BUY NOW
+    </button>
+
+    <div class="ca-box">
+      <span class="ca-label">CA:</span>
+      <span class="ca-text">hjhdjhdkapsjoasoaujspasojaosoaspiaoijj</span>
+    </div>
+  </div>
+</section>
+
+
+</body>
+</html>
